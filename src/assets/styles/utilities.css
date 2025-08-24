@@ -1,0 +1,132 @@
+/* Botões reutilizáveis */
+.btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: clamp(12px, 3vw, 16px) clamp(16px, 4vw, 24px);
+  border-radius: clamp(8px, 2vw, 12px);
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-bottom: 10px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+@media (hover: hover) {
+  .btn-secondary:hover {
+    background: #667eea;
+    color: white;
+  }
+}
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  width: auto;
+  min-width: 80px;
+}
+
+/* Ícones de ação genéricos */
+.btn-icon {
+  background: #f8f9fa;
+  border: none;
+  padding: clamp(8px, 2vw, 12px);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+  width: clamp(36px, 8vw, 44px);
+  height: clamp(36px, 8vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  min-width: 36px;
+  min-height: 36px;
+}
+@media (hover: hover) {
+  .btn-icon:hover {
+    transform: scale(1.05);
+  }
+}
+.btn-icon:active {
+  transform: scale(0.95);
+}
+.btn-icon.purchased {
+  background: #d4edda;
+  color: #155724;
+}
+@media (hover: hover) {
+  .btn-icon.delete:hover {
+    background: #ffe6e6;
+    color: #ff6b6b;
+  }
+}
+
+/* Form helpers */
+.form-group {
+  margin-bottom: clamp(16px, 4vw, 24px);
+}
+.form-group label {
+  display: block;
+  margin-bottom: clamp(6px, 1.5vw, 12px);
+  font-weight: 600;
+  color: #555;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+}
+.form-group input {
+  width: 100%;
+  padding: clamp(10px, 2.5vw, 16px);
+  border: 2px solid #e1e5e9;
+  border-radius: clamp(8px, 2vw, 12px);
+  font-size: clamp(14px, 3vw, 16px);
+  transition: all 0.3s ease;
+  min-height: 44px;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+/* Estados comuns */
+.loading,
+.empty-state {
+  text-align: center;
+  padding: clamp(40px, 10vw, 80px) clamp(16px, 4vw, 32px);
+  color: #666;
+}
+.error {
+  background: #ffe6e6;
+  color: #d63031;
+  padding: clamp(12px, 3vw, 20px);
+  border-radius: clamp(8px, 2vw, 12px);
+  margin-bottom: clamp(16px, 4vw, 24px);
+  border-left: 4px solid #d63031;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  word-wrap: break-word;
+}

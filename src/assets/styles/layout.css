@@ -1,0 +1,104 @@
+/* Shell e containers — derivado do global.css */
+.app {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.container {
+  max-width: min(95%, 1200px);
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 32px);
+  width: 100%;
+}
+
+/* Header genérico */
+.header {
+  text-align: center;
+  margin-bottom: clamp(24px, 6vw, 48px);
+  color: white;
+}
+.header h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin-bottom: clamp(8px, 2vw, 16px);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  word-break: break-word;
+}
+.header p {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Scrollbar (cosmético) */
+::-webkit-scrollbar {
+  width: clamp(6px, 1.5vw, 10px);
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a6fd8;
+}
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: #333;
+  }
+}
+
+/* Safe-area e landscape tweaks */
+@supports (padding: max(0px)) {
+  .app {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+  }
+  .container {
+    padding: 16px;
+  }
+}
+
+/* Grids responsivos genéricos (sem semântica de negócio) */
+.wishlist-items {
+  /* pode ser renomeado p/ .card-grid se quiser mais genérico */
+  display: grid;
+  gap: clamp(12px, 3vw, 20px);
+  margin-bottom: clamp(20px, 5vw, 40px);
+}
+@media (min-width: 1024px) {
+  .wishlist-items {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+  }
+}
+
+/* Media queries agregadas */
+@media (max-width: 374px) {
+  .container {
+    padding: 12px;
+  }
+}
+@media (min-width: 1025px) {
+  .container {
+    padding: 40px;
+  }
+  .header h1 {
+    font-size: 3rem;
+  }
+}

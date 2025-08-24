@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.ico" />
+
+    <!-- Meta tag viewport otimizada para responsividade -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- Prevenção de zoom em inputs no iOS -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- PWA meta tags -->
+    <meta name="theme-color" content="#667eea" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Lista de Desejos" />
+
+    <!-- Meta tags para SEO e compartilhamento -->
+    <meta
+      name="description"
+      content="Organize seus desejos de compra de forma simples e prática. Crie sua lista personalizada e acompanhe seus sonhos!"
+    />
+    <meta
+      name="keywords"
+      content="lista de desejos, wishlist, compras, organização, sonhos, metas"
+    />
+    <meta name="author" content="Sua Lista de Desejos" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Minha Lista de Desejos" />
+    <meta
+      property="og:description"
+      content="Organize seus desejos de compra de forma simples e prática. Crie sua lista personalizada!"
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://seu-dominio.com" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Minha Lista de Desejos" />
+    <meta
+      property="twitter:description"
+      content="Organize seus desejos de compra de forma simples e prática"
+    />
+    <meta property="twitter:image" content="/twitter-image.jpg" />
+
+    <!-- Favicons para diferentes dispositivos e resoluções -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="/apple-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="/apple-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/apple-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-icon-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/android-icon-192x192.png"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="msapplication-TileColor" content="#667eea" />
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png" />
+
+    <!-- Font Awesome para ícones -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Google Fonts otimizadas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload de recursos críticos -->
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      as="style"
+    />
+    <link
+      rel="preload"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <title>Minha Lista de Desejos</title>
+
+    <!-- CSS crítico inline para performance -->
+    <style>
+      /* CSS crítico inline para evitar flash */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      #app {
+        min-height: 100vh;
+      }
+
+      [v-cloak] {
+        display: none !important;
+      }
+
+      /* Loading inicial responsivo */
+      .initial-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        color: white;
+        font-size: clamp(1rem, 3vw, 1.125rem);
+        padding: 20px;
+        text-align: center;
+      }
+
+      .spinner {
+        width: clamp(32px, 8vw, 48px);
+        height: clamp(32px, 8vw, 48px);
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Esconde loading quando app carrega */
+      #app:not(:empty) + .initial-loading {
+        display: none;
+      }
+
+      /* Suporte para dispositivos com notch */
+      @supports (padding: max(0px)) {
+        body {
+          padding: env(safe-area-inset-top) env(safe-area-inset-right)
+            env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+      }
+    </style>
+
+    <!-- Estilos globais do app -->
+    <link rel="stylesheet" href="/src/styles/global.css" />
+  </head>
+  <body>
+    <!-- Container principal da aplicação Vue -->
+    <div id="app" v-cloak></div>
+
+    <!-- Loading inicial enquanto o Vue carrega -->
+    <div class="initial-loading">
+      <div class="spinner"></div>
+      <span>Carregando sua lista de desejos...</span>
+    </div>
+
+    <!-- Scripts otimizados -->
+    <script>
+      // Detecta suporte a recursos modernos
+      window.supportsModernFeatures = {
+        webp: false,
+        avif: false,
+        serviceWorker: "serviceWorker" in navigator,
+        intersectionObserver: "IntersectionObserver" in window,
+        customProperties:
+          CSS && CSS.supports && CSS.supports("color", "var(--test)"),
+      };
+
+      // Detecta formato de imagem suportado
+      function checkWebPSupport() {
+        const webP = new Image();
+        webP.onload = webP.onerror = function () {
+          window.supportsModernFeatures.webp = webP.height === 2;
+        };
+        webP.src =
+          "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA";
+      }
+
+      function checkAVIFSupport() {
+        const avif = new Image();
+        avif.onload = avif.onerror = function () {
+          window.supportsModernFeatures.avif = avif.height === 2;
+        };
+        avif.src =
+          "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAAAFWlpbmYAAAAAAAEAAAAVaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGlwcnAAAAAKaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgABogQEAwgMg";
+      }
+
+      checkWebPSupport();
+      checkAVIFSupport();
+
+      // Registra Service Worker para PWA
+      if (window.supportsModernFeatures.serviceWorker) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((registration) => {
+              console.log("SW registrado com sucesso: ", registration);
+
+              // Verifica por updates
+              registration.addEventListener("updatefound", () => {
+                const newWorker = registration.installing;
+                if (newWorker) {
+                  newWorker.addEventListener("statechange", () => {
+                    if (
+                      newWorker.state === "installed" &&
+                      navigator.serviceWorker.controller
+                    ) {
+                      // Novo conteúdo disponível
+                      if (
+                        confirm("Nova versão disponível. Deseja atualizar?")
+                      ) {
+                        window.location.reload();
+                      }
+                    }
+                  });
+                }
+              });
+            })
+            .catch((registrationError) => {
+              console.log("Falha ao registrar SW: ", registrationError);
+            });
+        });
+      }
+
+      // Remove o loading inicial se houver erro no Vue
+      window.addEventListener("error", (e) => {
+        console.error("Erro na aplicação:", e);
+        const loading = document.querySelector(".initial-loading");
+        if (loading) {
+          loading.style.display = "none";
+        }
+      });
+
+      // Detecta se está sendo executado como PWA
+      let deferredPrompt;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        // Previne o prompt automático
+        e.preventDefault();
+        // Salva o evento para uso posterior
+        deferredPrompt = e;
+
+        // Mostra botão de instalação personalizado (se implementado)
+        const installButton = document.querySelector("#install-button");
+        if (installButton) {
+          installButton.style.display = "block";
+          installButton.addEventListener("click", () => {
+            installButton.style.display = "none";
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+              if (choiceResult.outcome === "accepted") {
+                console.log("User aceitou instalar o PWA");
+              } else {
+                console.log("User rejeitou instalar o PWA");
+              }
+              deferredPrompt = null;
+            });
+          });
+        }
+      });
+
+      // Detecta quando o app foi instalado
+      window.addEventListener("appinstalled", () => {
+        console.log("PWA foi instalado");
+        const installButton = document.querySelector("#install-button");
+        if (installButton) {
+          installButton.style.display = "none";
+        }
+      });
+
+      // Otimização para performance
+      // Preload de recursos críticos quando idle
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(() => {
+          // Preload de componentes que serão usados
+          const link = document.createElement("link");
+          link.rel = "prefetch";
+          link.href = "/src/components/auth/AuthForm.vue";
+          document.head.appendChild(link);
+        });
+      }
+
+      // Detecta mudanças de orientação
+      window.addEventListener("orientationchange", () => {
+        // Força recálculo do viewport height para dispositivos móveis
+        setTimeout(() => {
+          const vh = window.innerHeight * 0.01;
+          document.documentElement.style.setProperty("--vh", `${vh}px`);
+        }, 100);
+      });
+
+      // Define altura do viewport para dispositivos móveis
+      function setViewportHeight() {
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty("--vh", `${vh}px`);
+      }
+
+      setViewportHeight();
+      window.addEventListener("resize", setViewportHeight);
+
+      // Detecta se é um dispositivo touch
+      function detectTouch() {
+        const isTouch =
+          "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        document.documentElement.classList.toggle("touch-device", isTouch);
+        document.documentElement.classList.toggle("no-touch", !isTouch);
+      }
+
+      detectTouch();
+
+      // Detecta preferência do usuário por animações reduzidas
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+      document.documentElement.classList.toggle(
+        "reduce-motion",
+        prefersReducedMotion.matches
+      );
+
+      prefersReducedMotion.addEventListener("change", () => {
+        document.documentElement.classList.toggle(
+          "reduce-motion",
+          prefersReducedMotion.matches
+        );
+      });
+
+      // Detecta tema preferido do sistema
+      const prefersDarkScheme = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      );
+      document.documentElement.classList.toggle(
+        "dark-theme",
+        prefersDarkScheme.matches
+      );
+
+      prefersDarkScheme.addEventListener("change", () => {
+        document.documentElement.classList.toggle(
+          "dark-theme",
+          prefersDarkScheme.matches
+        );
+      });
+
+      // Performance: lazy load de imagens quando disponível
+      if (window.supportsModernFeatures.intersectionObserver) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove("lazy");
+              observer.unobserve(img);
+            }
+          });
+        });
+
+        // Observa imagens lazy quando DOM estiver pronto
+        document.addEventListener("DOMContentLoaded", () => {
+          const lazyImages = document.querySelectorAll("img[data-src]");
+          lazyImages.forEach((img) => imageObserver.observe(img));
+        });
+      }
+
+      // Analytics e tracking (substitua pela sua implementação)
+      window.addEventListener("load", () => {
+        // Exemplo: Google Analytics, Mixpanel, etc.
+        // gtag('config', 'GA_MEASUREMENT_ID');
+        console.log("App carregado completamente");
+      });
+
+      // Tratamento de erros globais
+      window.addEventListener("unhandledrejection", (event) => {
+        console.error("Promise rejeitada:", event.reason);
+        // Aqui você pode enviar erros para um serviço de monitoramento
+      });
+
+      // Notificações push (exemplo básico)
+      if ("Notification" in window && "serviceWorker" in navigator) {
+        // Solicita permissão para notificações quando apropriado
+        function requestNotificationPermission() {
+          if (Notification.permission === "default") {
+            Notification.requestPermission().then((permission) => {
+              console.log("Permissão para notificações:", permission);
+            });
+          }
+        }
+
+        // Chame requestNotificationPermission() quando apropriado
+        // Por exemplo, após o usuário fazer login
+      }
+    </script>
+
+    <!-- Script principal do Vite -->
+    <script type="module" src="/src/main.js"></script>
+
+    <!-- Fallback para navegadores sem suporte a módulos -->
+    <script nomodule>
+      document.querySelector(".initial-loading").innerHTML = `
+        <div style="text-align: center; padding: 20px; color: white;">
+          <h2>Navegador não suportado</h2>
+          <p>Por favor, utilize um navegador mais recente para acessar esta aplicação.</p>
+        </div>
+      `;
+    </script>
+  </body>
+</html>

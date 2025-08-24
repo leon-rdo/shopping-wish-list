@@ -1,0 +1,23 @@
+/* Animações globais */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(clamp(10px, 3vw, 20px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Aplicações genéricas */
+#app {
+  animation: fadeIn 0.5s ease-out;
+}
