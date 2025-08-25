@@ -1,7 +1,7 @@
 <template>
   <div class="error-message" :class="{ dismissible: dismissible }">
     <div class="error-content">
-      <i class="fas fa-exclamation-triangle"></i>
+      <i class="fa-solid fa-exclamation"></i>
       <span>{{ message }}</span>
     </div>
     <button
@@ -10,7 +10,7 @@
       class="close-btn"
       aria-label="Fechar mensagem"
     >
-      <i class="fas fa-times"></i>
+      <i class="fas fa-x"></i>
     </button>
   </div>
 </template>

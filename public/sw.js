@@ -8,7 +8,11 @@ const STATIC_ASSETS = [
   "/",
   "/index.html",
   "/src/main.js",
-  "/src/styles/global.css",
+  "/assets/styles/animations.css",
+  "/assets/styles/base.css",
+  "/assets/styles/layout.css",
+  "/assets/styles/utilities.css",
+  "/assets/favicon.ico",
   "/manifest.json",
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
@@ -76,7 +80,6 @@ self.addEventListener("activate", (event) => {
 // Event listener para interceptar requisições
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  const url = new URL(request.url);
 
   // Ignora requisições não HTTP
   if (!request.url.startsWith("http")) {
